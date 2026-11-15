@@ -8,6 +8,7 @@ import { n4Vocabulary } from "./data/vocabulary";
 import { n4Grammar } from "./data/grammar";
 import { AppMode } from "./types";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { Navbar } from "./components/Navbar";
 
 // Lazy-loaded views to reduce initial bundle by >80%
@@ -41,26 +42,29 @@ const KanjiLearningView = React.lazy(() =>
 const N3VocabLearningView = React.lazy(() =>
   import("./components/N3VocabLearningView").then((m) => ({ default: m.N3VocabLearningView }))
 );
+const CalendarScheduleView = React.lazy(() =>
+  import("./components/CalendarScheduleView").then((m) => ({ default: m.CalendarScheduleView }))
+);
 
 function ViewLoadingSkeleton() {
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs animate-pulse space-y-6">
+    <div className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-xs animate-pulse space-y-6">
       <div className="flex items-center justify-between">
         <div className="space-y-2">
-          <div className="h-5 w-48 bg-slate-200 rounded-md"></div>
-          <div className="h-3.5 w-72 bg-slate-100 rounded-md"></div>
+          <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded-md"></div>
+          <div className="h-3.5 w-72 bg-slate-100 dark:bg-slate-800/60 rounded-md"></div>
         </div>
-        <div className="h-8 w-24 bg-slate-100 rounded-xl"></div>
+        <div className="h-8 w-24 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-20 bg-slate-100 rounded-xl border border-slate-200/50"></div>
+          <div key={i} className="h-20 bg-slate-100 dark:bg-slate-800/50 rounded-xl border border-slate-200/50 dark:border-slate-800"></div>
         ))}
       </div>
-      <div className="h-64 bg-slate-50 rounded-2xl border border-slate-200/60 flex items-center justify-center">
+      <div className="h-64 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/60 dark:border-slate-800 flex items-center justify-center">
         <div className="text-center space-y-2">
-          <div className="w-7 h-7 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="text-xs font-semibold text-slate-400">Đang tải học phần...</p>
+          <div className="w-7 h-7 border-2 border-indigo-600 dark:border-indigo-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">Đang tải học phần...</p>
         </div>
       </div>
     </div>
@@ -90,7 +94,7 @@ function MainApp() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans selection:bg-indigo-100 dark:selection:bg-indigo-900/60 selection:text-indigo-900 dark:selection:text-indigo-200 transition-colors duration-200">
       <Navbar
         mode={mode}
         setMode={setMode}
@@ -104,7 +108,7 @@ function MainApp() {
         {/* Section title & Subtext */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-h-[52px]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
               {mode === "list" &&
                 (selectedLesson === "all"
                   ? "Tất cả từ vựng N4"
@@ -118,10 +122,11 @@ function MainApp() {
               {mode === "review" && "Sổ Tay Ôn Tập Cá Nhân & Sửa Lỗi Sai N4/N3"}
               {mode === "kanji" && "Hán Tự & Từ Vựng N3 (Đông Du 1200 • Kanji Sơ Trung Cấp)"}
               {mode === "vocab-n3" && "Từ Vựng N3 Sou Matome (Tuần 1 & Tuần 2)"}
+              {mode === "calendar" && "Lịch Học JLPT & Đồng Bộ Google Calendar"}
               {mode === "ai-search" && "Tra Cứu Chuyên Sâu (Google Search Grounding)"}
               {mode === "live-voice" && "Luyện Đàm Thoại Trực Tiếp (Gemini 3.8 Live)"}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
               {mode === "list" &&
                 `Hiển thị ${filteredData.length} từ vựng. Đã thuộc ${masteredWordIds.length} từ, đã lưu ${starredWordIds.length} từ.`}
               {mode === "flashcard" &&
@@ -138,6 +143,8 @@ function MainApp() {
                 "Học toàn diện 1,264 Hán tự 1200, 402 chữ Kanji Sơ Trung Cấp, 100 chữ trọng tâm và 293 từ vựng N3. Lưu trữ trực tiếp trên Cloud Firestore."}
               {mode === "vocab-n3" &&
                 "Hơn 320 từ vựng và biểu thức thực tế từ 14 trang giáo trình Sou Matome N3 (Việc nhà, Ra ngoài) kèm Flashcard âm thanh và Quiz phản xạ."}
+              {mode === "calendar" &&
+                "Lên lịch học tự động nhắc nhở trước 15 phút trên Google Calendar, hỗ trợ preset 1-chạm cho Hán tự N3, Từ vựng Sou Matome và Luyện nghe."}
               {mode === "ai-search" &&
                 "Được hỗ trợ bởi Gemini 3.5 Flash đối chiếu dữ liệu web tiếng Nhật thực tế qua Google Search."}
               {mode === "live-voice" &&
@@ -147,11 +154,11 @@ function MainApp() {
 
           {/* Consistent Global Progress Badge */}
           <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>Đã thuộc: <strong className="text-emerald-700">{masteredWordIds.length}</strong></span>
-              <span className="text-slate-300">|</span>
-              <span>Đã lưu: <strong className="text-amber-700">{starredWordIds.length}</strong></span>
+              <span>Đã thuộc: <strong className="text-emerald-700 dark:text-emerald-400">{masteredWordIds.length}</strong></span>
+              <span className="text-slate-300 dark:text-slate-700">|</span>
+              <span>Đã lưu: <strong className="text-amber-700 dark:text-amber-400">{starredWordIds.length}</strong></span>
             </div>
           </div>
         </div>
@@ -184,6 +191,7 @@ function MainApp() {
             {mode === "vocab-n3" && (
               <N3VocabLearningView onLookupWord={handleLookupWord} />
             )}
+            {mode === "calendar" && <CalendarScheduleView />}
             {mode === "ai-search" && (
               <AiSearchLookup
                 initialWord={lookupTargetWord}
@@ -200,8 +208,10 @@ function MainApp() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <MainApp />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <MainApp />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

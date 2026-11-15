@@ -7,8 +7,20 @@
     <meta name="description" content="Ứng dụng học tiếng Nhật N4 & N3: Từ vựng Sou Matome, Hán tự Đông Du, Ngữ pháp, Flashcard và Trắc nghiệm." />
     <meta property="og:title" content="Nihongo N4 Vocab" />
     <meta property="og:description" content="Ứng dụng học tiếng Nhật N4 & N3: Từ vựng Sou Matome, Hán tự Đông Du, Ngữ pháp, Flashcard và Trắc nghiệm." />
-    <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('nihongo_theme');
+          var isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

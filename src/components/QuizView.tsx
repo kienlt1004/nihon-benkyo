@@ -168,14 +168,14 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
   return (
     <div className="w-full space-y-4">
       {/* Top Navigation Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             onClick={() => setActiveTab("de30")}
             className={`px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "de30"
                 ? "bg-indigo-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
             <FileCheck size={16} />
@@ -184,7 +184,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
               className={`text-[10px] font-black px-1.5 py-0.5 rounded ${
                 activeTab === "de30"
                   ? "bg-white/20 text-white"
-                  : "bg-indigo-50 text-indigo-700"
+                  : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
               }`}
             >
               DORA
@@ -196,7 +196,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
             className={`px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "random"
                 ? "bg-indigo-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
             <Layers size={16} />
@@ -208,7 +208,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
           <div className="flex items-center gap-2 self-end sm:self-center">
             <button
               onClick={() => setShowKanji(!showKanji)}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200/70 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Eye size={13} className="text-slate-500" />
               <span>{showKanji ? "Dạng Kana / Phiên âm" : "Dạng Chữ Hán (Kanji)"}</span>
@@ -216,9 +216,9 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
 
             <button
               onClick={() => setShowAnswerKey(!showAnswerKey)}
-              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <Award size={13} className="text-amber-600" />
+              <Award size={13} className="text-amber-600 dark:text-amber-400" />
               <span>{showAnswerKey ? "Ẩn đáp án đề" : "Bảng đáp án (Key)"}</span>
             </button>
           </div>
@@ -227,32 +227,32 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
 
       {/* Answer Key Drawer / Summary Box */}
       {activeTab === "de30" && showAnswerKey && (
-        <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 animate-in fade-in zoom-in-95 duration-150">
-          <div className="flex items-center justify-between pb-2 mb-3 border-b border-amber-200/80">
+        <div className="bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 animate-in fade-in zoom-in-95 duration-150">
+          <div className="flex items-center justify-between pb-2 mb-3 border-b border-amber-200/80 dark:border-amber-800/60">
             <div className="flex items-center gap-2">
-              <Award size={18} className="text-amber-600" />
-              <h4 className="font-extrabold text-sm text-amber-950">
+              <Award size={18} className="text-amber-600 dark:text-amber-400" />
+              <h4 className="font-extrabold text-sm text-amber-950 dark:text-amber-200">
                 Bảng Đáp Án Chuẩn: ĐỀ 30 - TỪ VỰNG N4 (Dora Nihongo)
               </h4>
             </div>
-            <span className="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
+            <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/60 px-2 py-0.5 rounded-md">
               20 / 20 câu
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
             {/* Row 1-10 */}
-            <div className="bg-white/80 p-2.5 rounded-xl border border-amber-200/60">
-              <div className="text-[11px] font-bold text-slate-500 mb-1">
+            <div className="bg-white/80 dark:bg-slate-900/80 p-2.5 rounded-xl border border-amber-200/60 dark:border-amber-900/60">
+              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                 CÂU 1 - 10:
               </div>
               <div className="grid grid-cols-10 gap-1 text-center font-bold">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => (
-                  <div key={c} className="p-1 rounded bg-slate-100 text-slate-700">
+                  <div key={c} className="p-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                     <span className="text-[9px] text-slate-400 block font-normal">
                       C{c}
                     </span>
-                    <strong className="text-indigo-700">
+                    <strong className="text-indigo-700 dark:text-indigo-400">
                       {de30Exam.questions[c - 1].correctAnswer}
                     </strong>
                   </div>
@@ -261,17 +261,17 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
             </div>
 
             {/* Row 11-20 */}
-            <div className="bg-white/80 p-2.5 rounded-xl border border-amber-200/60">
-              <div className="text-[11px] font-bold text-slate-500 mb-1">
+            <div className="bg-white/80 dark:bg-slate-900/80 p-2.5 rounded-xl border border-amber-200/60 dark:border-amber-900/60">
+              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                 CÂU 11 - 20:
               </div>
               <div className="grid grid-cols-10 gap-1 text-center font-bold">
                 {[11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map((c) => (
-                  <div key={c} className="p-1 rounded bg-slate-100 text-slate-700">
+                  <div key={c} className="p-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                     <span className="text-[9px] text-slate-400 block font-normal">
                       C{c}
                     </span>
-                    <strong className="text-indigo-700">
+                    <strong className="text-indigo-700 dark:text-indigo-400">
                       {de30Exam.questions[c - 1].correctAnswer}
                     </strong>
                   </div>
@@ -288,12 +288,12 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
           {/* Main Stage (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
             {/* Header progress bar */}
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded-md">
                   Dora Nihongo
                 </span>
-                <h3 className="text-base font-extrabold text-slate-900 mt-1">
+                <h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-1">
                   Đề 30: Câu {currentDe30Q.id} / 20
                 </h3>
               </div>
@@ -303,7 +303,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                   <div className="text-xs text-slate-400 font-semibold">
                     Đúng / Đã làm
                   </div>
-                  <div className="text-sm font-black text-indigo-950">
+                  <div className="text-sm font-black text-indigo-950 dark:text-indigo-200">
                     {de30CorrectCount} / {de30AnsweredCount} câu
                   </div>
                 </div>
@@ -311,7 +311,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                 <button
                   onClick={handleResetDe30}
                   title="Làm lại đề thi"
-                  className="p-2 rounded-xl text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200/80 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                 >
                   <RotateCcw size={15} />
                 </button>
@@ -319,7 +319,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
             </div>
 
             {/* Question Quick Palette (1 to 20) */}
-            <div className="bg-white rounded-2xl p-3 shadow-sm border border-slate-200">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200 dark:border-slate-800">
               <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
                 Danh sách câu hỏi:
               </div>
@@ -331,7 +331,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                   const isRight = isAnswered && ans === q.correctAnswer;
 
                   let style =
-                    "bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100";
+                    "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700";
                   if (isCurrent) {
                     style =
                       "bg-indigo-600 text-white font-extrabold ring-2 ring-indigo-400 shadow-xs";
@@ -355,10 +355,10 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
             </div>
 
             {/* Question Box */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 relative">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 relative">
               <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase mb-4">
                 <span>Câu số {currentDe30Q.id}</span>
-                <span className="text-indigo-600 font-medium">
+                <span className="text-indigo-600 dark:text-indigo-400 font-medium">
                   {userDe30Selected === undefined
                     ? "Chưa trả lời"
                     : userDe30Selected === currentDe30Q.correctAnswer
@@ -368,7 +368,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
               </div>
 
               {/* Japanese Question Text */}
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-relaxed mb-6 font-sans">
+              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-relaxed mb-6 font-sans">
                 {showKanji && currentDe30Q.kanjiQuestion
                   ? currentDe30Q.kanjiQuestion
                   : currentDe30Q.question}
@@ -382,18 +382,18 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                   const isTargetCorrect = optionNum === currentDe30Q.correctAnswer;
 
                   let btnStyle =
-                    "bg-slate-50/70 border-2 border-slate-200/90 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+                    "bg-slate-50/70 dark:bg-slate-800/80 border-2 border-slate-200/90 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 text-slate-800 dark:text-slate-100";
 
                   if (userDe30Selected !== undefined) {
                     if (isTargetCorrect) {
                       btnStyle =
-                        "bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold shadow-2xs";
+                        "bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold shadow-2xs";
                     } else if (isSelected) {
                       btnStyle =
-                        "bg-rose-50 border-2 border-rose-500 text-rose-900 font-bold";
+                        "bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-500 text-rose-900 dark:text-rose-200 font-bold";
                     } else {
                       btnStyle =
-                        "bg-slate-50 border-2 border-slate-100 text-slate-400 opacity-60";
+                        "bg-slate-50 dark:bg-slate-800/40 border-2 border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-600 opacity-60";
                     }
                   }
 
@@ -411,7 +411,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                               ? "bg-emerald-500 text-white"
                               : isSelected && !isTargetCorrect
                               ? "bg-rose-500 text-white"
-                              : "bg-slate-200/80 text-slate-700"
+                              : "bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
                           }`}
                         >
                           {optionNum}
@@ -422,13 +422,13 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                       {userDe30Selected !== undefined && isTargetCorrect && (
                         <CheckCircle2
                           size={20}
-                          className="text-emerald-600 shrink-0 ml-2"
+                          className="text-emerald-600 dark:text-emerald-400 shrink-0 ml-2"
                         />
                       )}
                       {userDe30Selected !== undefined &&
                         isSelected &&
                         !isTargetCorrect && (
-                          <XCircle size={20} className="text-rose-500 shrink-0 ml-2" />
+                          <XCircle size={20} className="text-rose-500 dark:text-rose-400 shrink-0 ml-2" />
                         )}
                     </button>
                   );
@@ -437,13 +437,13 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
 
               {/* Explanation Card (shows once answered) */}
               {userDe30Selected !== undefined && (
-                <div className="bg-gradient-to-br from-indigo-50/60 to-slate-50 border border-indigo-100/80 rounded-2xl p-5 space-y-3 animate-in fade-in zoom-in-95 duration-200">
-                  <div className="flex items-center justify-between border-b border-indigo-100 pb-2">
-                    <span className="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
-                      <HelpCircle size={15} className="text-indigo-600" />
+                <div className="bg-gradient-to-br from-indigo-50/60 to-slate-50 dark:from-indigo-950/40 dark:to-slate-800/80 border border-indigo-100/80 dark:border-indigo-900/60 rounded-2xl p-5 space-y-3 animate-in fade-in zoom-in-95 duration-200">
+                  <div className="flex items-center justify-between border-b border-indigo-100 dark:border-indigo-900/60 pb-2">
+                    <span className="text-xs font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
+                      <HelpCircle size={15} className="text-indigo-600 dark:text-indigo-400" />
                       <span>Giải thích chi tiết câu {currentDe30Q.id}</span>
                     </span>
-                    <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
                       Đáp án đúng: {currentDe30Q.correctAnswer}
                     </span>
                   </div>
@@ -452,7 +452,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                     <div className="text-[11px] font-bold text-slate-400 uppercase">
                       Dịch nghĩa tiếng Việt:
                     </div>
-                    <div className="text-sm font-semibold text-slate-800 mt-0.5">
+                    <div className="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
                       {currentDe30Q.translation}
                     </div>
                   </div>
@@ -461,24 +461,24 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                     <div className="text-[11px] font-bold text-slate-400 uppercase">
                       Phân tích đáp án:
                     </div>
-                    <div className="text-xs text-slate-700 leading-relaxed mt-0.5">
+                    <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mt-0.5">
                       {currentDe30Q.explanation}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-indigo-100/60 text-xs">
-                    <div className="bg-white/80 p-2.5 rounded-xl border border-indigo-100/50">
-                      <span className="font-bold text-indigo-900 block mb-0.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-indigo-100/60 dark:border-indigo-900/60 text-xs">
+                    <div className="bg-white/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-indigo-100/50 dark:border-indigo-900/50">
+                      <span className="font-bold text-indigo-900 dark:text-indigo-300 block mb-0.5">
                         📚 Ngữ pháp trọng tâm:
                       </span>
-                      <span className="text-slate-600">{currentDe30Q.keyGrammar}</span>
+                      <span className="text-slate-600 dark:text-slate-400">{currentDe30Q.keyGrammar}</span>
                     </div>
 
-                    <div className="bg-white/80 p-2.5 rounded-xl border border-indigo-100/50">
-                      <span className="font-bold text-indigo-900 block mb-0.5">
+                    <div className="bg-white/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-indigo-100/50 dark:border-indigo-900/50">
+                      <span className="font-bold text-indigo-900 dark:text-indigo-300 block mb-0.5">
                         🔤 Từ vựng cần nhớ:
                       </span>
-                      <span className="text-slate-600">{currentDe30Q.keyVocab}</span>
+                      <span className="text-slate-600 dark:text-slate-400">{currentDe30Q.keyVocab}</span>
                     </div>
                   </div>
 
@@ -489,7 +489,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                           `Giải thích câu đề thi N4: ${currentDe30Q.question}`,
                         )
                       }
-                      className="inline-flex items-center gap-1 text-xs text-indigo-700 hover:text-indigo-900 font-semibold bg-white px-3 py-1 rounded-lg border border-indigo-200 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 dark:hover:text-indigo-100 font-semibold bg-white dark:bg-slate-800 px-3 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
                     >
                       <Sparkles size={12} className="text-amber-500" />
                       <span>Tra cứu ngữ pháp câu này với Google AI</span>
@@ -499,14 +499,14 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
               )}
 
               {/* Prev / Next controls */}
-              <div className="flex items-center justify-between mt-6 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-between mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
                 <button
                   disabled={de30Index === 0}
                   onClick={() => setDe30Index(de30Index - 1)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                     de30Index === 0
-                      ? "text-slate-300 cursor-not-allowed"
-                      : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                      ? "text-slate-300 dark:text-slate-600 cursor-not-allowed"
+                      : "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300"
                   }`}
                 >
                   <ChevronLeft size={16} />
@@ -522,7 +522,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                   onClick={() => setDe30Index(de30Index + 1)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                     de30Index === de30Exam.questions.length - 1
-                      ? "text-slate-300 cursor-not-allowed"
+                      ? "text-slate-300 dark:text-slate-600 cursor-not-allowed"
                       : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs"
                   }`}
                 >
@@ -534,10 +534,10 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
           </div>
 
           {/* Right Sidebar: Exam Summary & Saved History */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col h-auto min-h-[520px]">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-                <Trophy size={16} className="text-indigo-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-auto min-h-[520px]">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm">
+                <Trophy size={16} className="text-indigo-600 dark:text-indigo-400" />
                 <span>Tiến độ làm Đề 30</span>
               </div>
               <span title="Tự động đồng bộ kết quả">
@@ -546,7 +546,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
             </div>
 
             {/* Score Card */}
-            <div className="py-4 border-b border-slate-100">
+            <div className="py-4 border-b border-slate-100 dark:border-slate-800">
               <div className="bg-gradient-to-br from-indigo-500 to-indigo-700 text-white rounded-2xl p-4 text-center shadow-xs">
                 <div className="text-xs font-medium text-indigo-100">Điểm số hiện tại</div>
                 <div className="text-3xl font-black my-1">
@@ -565,8 +565,8 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                     disabled={hasSavedDe30}
                     className={`w-full py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       hasSavedDe30
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default"
-                        : "bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200"
+                        ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-default"
+                        : "bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
                     }`}
                   >
                     {hasSavedDe30 ? "✓ Đã lưu kết quả lên Firestore" : "Lưu kết quả lên Cloud"}
@@ -587,10 +587,10 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                   quizHistory.map((item, idx) => (
                     <div
                       key={idx}
-                      className="bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 flex items-center justify-between text-xs"
+                      className="bg-slate-50 dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs"
                     >
                       <div>
-                        <div className="font-bold text-slate-800">
+                        <div className="font-bold text-slate-800 dark:text-slate-200">
                           {item.lesson === "all"
                             ? "Tất cả bài"
                             : item.lesson.includes("30")
@@ -602,10 +602,10 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-extrabold text-indigo-700 text-sm">
+                        <div className="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm">
                           {item.score}/{item.total}
                         </div>
-                        <div className="text-[10px] text-emerald-600 font-semibold">
+                        <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
                           {Math.round((item.score / (item.total || 1)) * 100)}%
                         </div>
                       </div>
@@ -624,16 +624,16 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
         /* ===================== TAB 2: TRẮC NGHIỆM RANDOM TỪ VỰNG ===================== */
         <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-4">
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+                <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl">
                   <Trophy size={20} />
                 </div>
                 <div>
                   <div className="text-xs text-slate-400 font-semibold">
                     Kết quả hiện tại
                   </div>
-                  <div className="text-base font-extrabold text-indigo-950">
+                  <div className="text-base font-extrabold text-indigo-950 dark:text-white">
                     {score} / {totalQuestions} câu đúng (
                     {totalQuestions > 0
                       ? Math.round((score / totalQuestions) * 100)
@@ -647,7 +647,7 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                 {totalQuestions > 0 && (
                   <button
                     onClick={handleFinishRandomRound}
-                    className="text-xs bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 transition-colors flex items-center gap-1 cursor-pointer"
+                    className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCcw size={13} />
                     <span>Lưu & Bắt đầu lại</span>
@@ -657,29 +657,29 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
             </div>
 
             {currentQuestion ? (
-              <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 text-center min-h-[260px] flex flex-col items-center justify-center relative">
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-sm border border-slate-200 dark:border-slate-800 text-center min-h-[260px] flex flex-col items-center justify-center relative">
                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
                   Chọn nghĩa đúng của từ vựng:
                 </div>
 
-                <div className="text-5xl font-extrabold text-indigo-950 mb-2">
+                <div className="text-5xl font-extrabold text-indigo-950 dark:text-white mb-2">
                   {currentQuestion.word}
                 </div>
 
                 {currentQuestion.hanViet && (
-                  <div className="text-sm text-slate-500 font-semibold mb-3">
+                  <div className="text-sm text-slate-500 dark:text-slate-400 font-semibold mb-3">
                     Hán Việt: {currentQuestion.hanViet}
                   </div>
                 )}
 
-                <div className="text-xs text-slate-600 bg-slate-50 py-2 px-4 rounded-xl inline-block max-w-md font-sans">
+                <div className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/80 py-2 px-4 rounded-xl inline-block max-w-md font-sans">
                   {currentQuestion.example}
                 </div>
 
                 <div className="mt-4">
                   <button
                     onClick={() => onLookupWord(currentQuestion.word)}
-                    className="inline-flex items-center gap-1.5 text-xs text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-3 py-1 rounded-full transition-colors cursor-pointer"
                   >
                     <Sparkles size={12} className="text-amber-500" />
                     <span>Tra cứu chi tiết từ này với Google Search</span>
@@ -687,8 +687,8 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                 </div>
               </div>
             ) : (
-              <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 min-h-[260px] flex flex-col items-center justify-center">
-                <p className="text-slate-500 text-sm">
+              <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 min-h-[260px] flex flex-col items-center justify-center">
+                <p className="text-slate-500 dark:text-slate-400 text-sm">
                   Không đủ từ vựng để tạo bài trắc nghiệm.
                 </p>
               </div>
@@ -698,17 +698,17 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {options.map((option, idx) => {
                 let btnClass =
-                  "bg-white border-2 border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/50";
+                  "bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40";
 
                 if (selectedAnswer && currentQuestion) {
                   if (option === currentQuestion.meaning) {
                     btnClass =
-                      "bg-emerald-50 border-2 border-emerald-500 text-emerald-800";
+                      "bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-500 text-emerald-800 dark:text-emerald-200";
                   } else if (option === selectedAnswer) {
-                    btnClass = "bg-rose-50 border-2 border-rose-500 text-rose-800";
+                    btnClass = "bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-500 text-rose-800 dark:text-rose-200";
                   } else {
                     btnClass =
-                      "bg-slate-50 border-2 border-slate-200 text-slate-400 opacity-60";
+                      "bg-slate-50 dark:bg-slate-800/40 border-2 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 opacity-60";
                   }
                 }
 
@@ -725,14 +725,14 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                       option === currentQuestion.meaning && (
                         <CheckCircle2
                           size={18}
-                          className="text-emerald-600 shrink-0 ml-2"
+                          className="text-emerald-600 dark:text-emerald-400 shrink-0 ml-2"
                         />
                       )}
                     {selectedAnswer &&
                       currentQuestion &&
                       option === selectedAnswer &&
                       option !== currentQuestion.meaning && (
-                        <XCircle size={18} className="text-rose-500 shrink-0 ml-2" />
+                        <XCircle size={18} className="text-rose-500 dark:text-rose-400 shrink-0 ml-2" />
                       )}
                   </button>
                 );
@@ -741,10 +741,10 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
           </div>
 
           {/* Right Sidebar for Random Quiz */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col h-[520px]">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-                <History size={16} className="text-indigo-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-[520px]">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm">
+                <History size={16} className="text-indigo-600 dark:text-indigo-400" />
                 <span>Lịch sử làm bài trắc nghiệm</span>
               </div>
               <span title="Đồng bộ Firestore">
@@ -752,16 +752,16 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
               </span>
             </div>
 
-            <div className="py-3 border-b border-slate-100 grid grid-cols-2 gap-2 text-center">
-              <div className="bg-indigo-50 p-2.5 rounded-xl border border-indigo-100">
-                <div className="text-xs text-slate-500 font-medium">Điểm cao nhất</div>
-                <div className="text-lg font-black text-indigo-700">
+            <div className="py-3 border-b border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-center">
+              <div className="bg-indigo-50 dark:bg-indigo-950/60 p-2.5 rounded-xl border border-indigo-100 dark:border-indigo-900/60">
+                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Điểm cao nhất</div>
+                <div className="text-lg font-black text-indigo-700 dark:text-indigo-400">
                   {studyStats?.highestScore || 0}
                 </div>
               </div>
-              <div className="bg-amber-50 p-2.5 rounded-xl border border-amber-100">
-                <div className="text-xs text-slate-500 font-medium">Đã hoàn thành</div>
-                <div className="text-lg font-black text-amber-700">
+              <div className="bg-amber-50 dark:bg-amber-950/60 p-2.5 rounded-xl border border-amber-100 dark:border-amber-900/60">
+                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Đã hoàn thành</div>
+                <div className="text-lg font-black text-amber-700 dark:text-amber-400">
                   {quizHistory.length} bài
                 </div>
               </div>
@@ -772,10 +772,10 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                 quizHistory.map((item, idx) => (
                   <div
                     key={idx}
-                    className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 flex items-center justify-between text-xs"
+                    className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs"
                   >
                     <div>
-                      <div className="font-bold text-slate-800">
+                      <div className="font-bold text-slate-800 dark:text-slate-200">
                         {item.lesson === "all"
                           ? "Tất cả bài"
                           : item.lesson.includes("30")
@@ -787,10 +787,10 @@ export function QuizView({ data, selectedLesson, onLookupWord }: QuizViewProps) 
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-extrabold text-indigo-700 text-sm">
+                      <div className="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm">
                         {item.score}/{item.total}
                       </div>
-                      <div className="text-[10px] text-emerald-600 font-semibold">
+                      <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
                         {Math.round((item.score / (item.total || 1)) * 100)}% đúng
                       </div>
                     </div>

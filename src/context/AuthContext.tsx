@@ -3,6 +3,8 @@ import {
   User,
   onAuthStateChanged,
   signOut,
+  signInWithPopup,
+  GoogleAuthProvider,
 } from "firebase/auth";
 import {
   doc,
@@ -14,17 +16,20 @@ import {
   orderBy,
   limit,
 } from "firebase/firestore";
-import { auth, db } from "../lib/firebase";
+import { auth, db, googleProvider } from "../lib/firebase";
+import { setCalendarAccessToken } from "../lib/googleCalendar";
 import { QuizRecord, StudyStats, UserProfileData } from "../types";
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  calendarAccessToken: string | null;
   starredWordIds: string[];
   masteredWordIds: string[];
   studyStats: StudyStats;
   quizHistory: QuizRecord[];
-  signInWithGoogle: () => Promise<void>;
+  signInWithGoogle: () => Promise<{ user: User; accessToken: string | null }>;
+  requestCalendarAccess: () => Promise<string | null>;
   signOutUser: () => Promise<void>;
   toggleStarWord: (wordId: string) => Promise<void>;
   toggleMasteredWord: (wordId: string) => Promise<void>;
@@ -39,6 +44,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [calendarAccessToken, setCalendarAccessTokenState] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [starredWordIds, setStarredWordIds] = useState<string[]>(() => {
     try {
@@ -157,13 +163,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribeAuth();
   }, [user?.uid]);
 
-  const signInWithGoogle = async () => {
-    console.warn("Google Sign-In has been disabled as requested.");
+  const signInWithGoogle = async (): Promise<{ user: User; accessToken: string | null }> => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      const token = credential?.accessToken || null;
+      setCalendarAccessToken(token);
+      setCalendarAccessTokenState(token);
+      setUser(result.user);
+      return { user: result.user, accessToken: token };
+    } catch (err: any) {
+      console.error("Sign-In with Google Error:", err);
+      throw err;
+    }
+  };
+
+  const requestCalendarAccess = async (): Promise<string | null> => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      const token = credential?.accessToken || null;
+      if (token) {
+        setCalendarAccessToken(token);
+        setCalendarAccessTokenState(token);
+        setUser(result.user);
+      }
+      return token;
+    } catch (err) {
+      console.error("Calendar OAuth Access Error:", err);
+      return null;
+    }
   };
 
   const signOutUser = async () => {
     try {
       await signOut(auth);
+      setCalendarAccessToken(null);
+      setCalendarAccessTokenState(null);
     } catch (err: any) {
       console.error("Sign-Out Error:", err);
       throw err;
@@ -260,11 +296,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         user,
         loading,
+        calendarAccessToken,
         starredWordIds,
         masteredWordIds,
         studyStats,
         quizHistory,
         signInWithGoogle,
+        requestCalendarAccess,
         signOutUser,
         toggleStarWord,
         toggleMasteredWord,

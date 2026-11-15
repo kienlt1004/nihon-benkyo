@@ -16,9 +16,12 @@ const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
+googleProvider.addScope("https://www.googleapis.com/auth/calendar");
+googleProvider.addScope("https://www.googleapis.com/auth/calendar.events");
 
-export const db = firebaseConfigData.firestoreDatabaseId && firebaseConfigData.firestoreDatabaseId !== "(default)"
-  ? getFirestore(app, firebaseConfigData.firestoreDatabaseId)
+const firestoreDbId = (firebaseConfigData as Record<string, any>).firestoreDatabaseId;
+export const db = firestoreDbId && firestoreDbId !== "(default)"
+  ? getFirestore(app, firestoreDbId)
   : getFirestore(app);
 
 export default app;
