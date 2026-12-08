@@ -30,20 +30,14 @@ const AiSearchLookup = React.lazy(() =>
 const LiveVoiceKaiwa = React.lazy(() =>
   import("./components/LiveVoiceKaiwa").then((m) => ({ default: m.LiveVoiceKaiwa }))
 );
-const ListeningView = React.lazy(() =>
-  import("./components/ListeningView").then((m) => ({ default: m.ListeningView }))
-);
-const PersonalReviewView = React.lazy(() =>
-  import("./components/PersonalReviewView").then((m) => ({ default: m.PersonalReviewView }))
-);
 const KanjiLearningView = React.lazy(() =>
   import("./components/KanjiLearningView").then((m) => ({ default: m.KanjiLearningView }))
 );
-const N3VocabLearningView = React.lazy(() =>
-  import("./components/N3VocabLearningView").then((m) => ({ default: m.N3VocabLearningView }))
-);
 const CalendarScheduleView = React.lazy(() =>
   import("./components/CalendarScheduleView").then((m) => ({ default: m.CalendarScheduleView }))
+);
+const JlptVocabLearningView = React.lazy(() =>
+  import("./components/JlptVocabLearningView").then((m) => ({ default: m.JlptVocabLearningView }))
 );
 
 function ViewLoadingSkeleton() {
@@ -117,11 +111,9 @@ function MainApp() {
                   : `Từ vựng N4 - Bài ${selectedLesson}`)}
               {mode === "flashcard" && "Học Thẻ Ghi Nhớ (Flashcards)"}
               {mode === "quiz" && "Luyện Thi Trắc Nghiệm N4"}
-              {mode === "grammar" && "Ngữ Pháp Trọng Tâm JLPT N4"}
-              {mode === "listening" && "Luyện Nghe JLPT N4 (Audio, Script & Dịch Câu)"}
-              {mode === "review" && "Sổ Tay Ôn Tập Cá Nhân & Sửa Lỗi Sai N4/N3"}
+              {mode === "grammar" && "Tổng hợp Ngữ Pháp JLPT N5–N4–N3"}
               {mode === "kanji" && "Hán Tự & Từ Vựng N3 (Đông Du 1200 • Kanji Sơ Trung Cấp)"}
-              {mode === "vocab-n3" && "Từ Vựng N3 Sou Matome (Tuần 1 & Tuần 2)"}
+              {mode === "vocab-jlpt" && "Tổng Hợp Từ Vựng JLPT N5–N4–N3 & Sou Matome"}
               {mode === "calendar" && "Lịch Học JLPT & Đồng Bộ Google Calendar"}
               {mode === "ai-search" && "Tra Cứu Chuyên Sâu (Google Search Grounding)"}
               {mode === "live-voice" && "Luyện Đàm Thoại Trực Tiếp (Gemini 3.8 Live)"}
@@ -134,17 +126,13 @@ function MainApp() {
               {mode === "quiz" &&
                 "Luyện phản xạ chọn đáp án đúng. Kết quả được tự động lưu lên Firestore Cloud."}
               {mode === "grammar" &&
-                "Tổng hợp toàn bộ các cấu trúc ngữ pháp N4 và chuyên đề phân biệt các mẫu câu dễ nhầm."}
-              {mode === "listening" &&
-                "Luyện nghe đề thi Chokai N4 2021 với audio đồng bộ, ẩn/hiện kịch bản hội thoại và giải thích chi tiết."}
-              {mode === "review" &&
-                "Tổng hợp 6 phần: Ngữ pháp cốt lõi, từ vựng theo cặp, bảng trợ từ, 13 câu sửa sai, bài văn và checklist 8 nhóm."}
+                "671 cấu trúc ngữ pháp N5–N4–N3 kèm giải thích, cách dùng, lỗi hay sai, so sánh và chuyên đề trọng tâm N4."}
               {mode === "kanji" &&
                 "Học toàn diện 1,264 Hán tự 1200, 402 chữ Kanji Sơ Trung Cấp, 100 chữ trọng tâm và 293 từ vựng N3. Lưu trữ trực tiếp trên Cloud Firestore."}
-              {mode === "vocab-n3" &&
-                "Hơn 320 từ vựng và biểu thức thực tế từ 14 trang giáo trình Sou Matome N3 (Việc nhà, Ra ngoài) kèm Flashcard âm thanh và Quiz phản xạ."}
+              {mode === "vocab-jlpt" &&
+                "Kho từ vựng N5–N4–N3 tích hợp giáo trình Sou Matome N3 (Tuần/Ngày, Nhập/Xuất JSON/CSV), lọc từ loại, tự ⇄ tha động từ, Flashcard và Quiz."}
               {mode === "calendar" &&
-                "Lên lịch học tự động nhắc nhở trước 15 phút trên Google Calendar, hỗ trợ preset 1-chạm cho Hán tự N3, Từ vựng Sou Matome và Luyện nghe."}
+                "Lên lịch học tự động nhắc nhở trước 15 phút trên Google Calendar, hỗ trợ preset 1-chạm cho Hán tự N3, Từ vựng Sou Matome và Ngữ pháp."}
               {mode === "ai-search" &&
                 "Được hỗ trợ bởi Gemini 3.5 Flash đối chiếu dữ liệu web tiếng Nhật thực tế qua Google Search."}
               {mode === "live-voice" &&
@@ -185,11 +173,9 @@ function MainApp() {
                 onLookupGrammar={(st) => handleLookupWord(`Giải thích ngữ pháp N4: ${st}`)}
               />
             )}
-            {mode === "listening" && <ListeningView />}
-            {mode === "review" && <PersonalReviewView />}
             {mode === "kanji" && <KanjiLearningView />}
-            {mode === "vocab-n3" && (
-              <N3VocabLearningView onLookupWord={handleLookupWord} />
+            {mode === "vocab-jlpt" && (
+              <JlptVocabLearningView onLookupWord={handleLookupWord} />
             )}
             {mode === "calendar" && <CalendarScheduleView />}
             {mode === "ai-search" && (

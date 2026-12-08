@@ -1,4 +1,4 @@
-export type AppMode = "list" | "flashcard" | "quiz" | "grammar" | "ai-search" | "live-voice" | "listening" | "review" | "kanji" | "vocab-n3" | "calendar";
+export type AppMode = "list" | "flashcard" | "quiz" | "grammar" | "ai-search" | "live-voice" | "kanji" | "vocab-jlpt" | "calendar";
 
 export interface GroundingSource {
   title: string;

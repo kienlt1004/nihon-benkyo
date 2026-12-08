@@ -17,8 +17,6 @@ import {
   X,
   GraduationCap,
   Bot,
-  Headphones,
-  BookmarkCheck,
   Grid,
   Calendar,
   Bell,
@@ -51,7 +49,7 @@ export function Navbar({
   const { isDark, toggleTheme } = useTheme();
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showSyncModal, setShowSyncModal] = useState(false);
-  const [syncModalTab, setSyncModalTab] = useState<"listening" | "vocab" | "cron" | "billing">("listening");
+  const [syncModalTab, setSyncModalTab] = useState<"vocab" | "cron" | "billing">("vocab");
 
   // Dropdown states
   const [studyDropdownOpen, setStudyDropdownOpen] = useState(false);
@@ -116,24 +114,17 @@ export function Navbar({
     },
     {
       id: "grammar" as AppMode,
-      title: "Cấu trúc ngữ pháp",
-      subtitle: "44 cấu trúc N4 & đề thi thực tế",
+      title: "Ngữ pháp N5–N4–N3",
+      subtitle: "671 điểm ngữ pháp N5–N4–N3 & chuyên đề N4",
       icon: FileText,
       iconColor: "text-amber-600 bg-amber-50",
     },
     {
-      id: "listening" as AppMode,
-      title: "Luyện nghe & Xem Script",
-      subtitle: "39 phút Chokai 2021 N4 kèm Script & Dịch",
-      icon: Headphones,
-      iconColor: "text-purple-600 bg-purple-50",
-    },
-    {
-      id: "review" as AppMode,
-      title: "Sổ tay ôn tập cá nhân",
-      subtitle: "6 phần cốt lõi: Ngữ pháp, từ vựng, sửa câu sai & checklist",
-      icon: BookmarkCheck,
-      iconColor: "text-amber-600 bg-amber-50",
+      id: "vocab-jlpt" as AppMode,
+      title: "Kho từ vựng N5–N4–N3",
+      subtitle: "8,195 từ N5–N4–N3 & Sou Matome N3 (Tuần/Ngày)",
+      icon: Database,
+      iconColor: "text-indigo-600 bg-indigo-50",
     },
     {
       id: "kanji" as AppMode,
@@ -141,13 +132,6 @@ export function Navbar({
       subtitle: "Bảng 10x10 chữ Hán Sơ Trung Cấp kèm chiết tự & flashcard",
       icon: Grid,
       iconColor: "text-emerald-600 bg-emerald-50",
-    },
-    {
-      id: "vocab-n3" as AppMode,
-      title: "Từ vựng N3 Sou Matome",
-      subtitle: "Hơn 320 từ theo Tuần & Ngày (14 trang số hóa)",
-      icon: BookOpen,
-      iconColor: "text-blue-600 bg-blue-50",
     },
     {
       id: "calendar" as AppMode,
@@ -296,45 +280,6 @@ export function Navbar({
             )}
           </div>
 
-          {/* Direct Luyện nghe N4 Quick Button */}
-          <button
-            onClick={() => {
-              setMode("listening");
-              setStudyDropdownOpen(false);
-              setAiDropdownOpen(false);
-              setLessonDropdownOpen(false);
-            }}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
-              mode === "listening"
-                ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
-                : "bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/50 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-800/60"
-            }`}
-            title="Luyện nghe JLPT N4 kèm Script & Đối chiếu dịch câu"
-          >
-            <Headphones size={15} />
-            <span>Luyện nghe N4</span>
-          </button>
-
-          {/* Direct Sổ tay ôn tập Button */}
-          <button
-            onClick={() => {
-              setMode("review");
-              setStudyDropdownOpen(false);
-              setAiDropdownOpen(false);
-              setLessonDropdownOpen(false);
-            }}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
-              mode === "review"
-                ? "bg-amber-600 text-white border-amber-600 shadow-2xs"
-                : "bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800/60"
-            }`}
-            title="Sổ tay ôn tập cá nhân & sửa câu sai N4/N3"
-          >
-            <BookmarkCheck size={15} />
-            <span>Sổ tay ôn tập</span>
-            <span className="text-[9px] font-black bg-amber-200 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 px-1 py-0.2 rounded-md">Mới</span>
-          </button>
-
           {/* Direct Hán Tự N3 Button */}
           <button
             onClick={() => {
@@ -355,24 +300,44 @@ export function Navbar({
             <span className="text-[9px] font-black bg-emerald-200 dark:bg-emerald-900/80 text-emerald-950 dark:text-emerald-200 px-1 py-0.2 rounded-md">1.9K</span>
           </button>
 
-          {/* Direct Từ Vựng N3 Sou Matome Button */}
+          {/* Direct Kho Từ Vựng N5-N4-N3 Quick Button */}
           <button
             onClick={() => {
-              setMode("vocab-n3");
+              setMode("vocab-jlpt");
               setStudyDropdownOpen(false);
               setAiDropdownOpen(false);
               setLessonDropdownOpen(false);
             }}
-            className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
-              mode === "vocab-n3"
-                ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-                : "bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-900 dark:text-blue-300 border-blue-200 dark:border-blue-800/60"
+            className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
+              mode === "vocab-jlpt"
+                ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                : "bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-900 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60"
             }`}
-            title="Từ vựng N3 Sou Matome số hóa từ 14 trang giáo trình (Việc nhà, Ra ngoài)"
+            title="Tổng hợp 8,195 từ vựng N5–N4–N3 & Sou Matome N3 theo từ loại, ví dụ & cặp tự/tha"
           >
-            <BookOpen size={15} />
-            <span>Từ Vựng N3</span>
-            <span className="text-[9px] font-black bg-blue-200 dark:bg-blue-900/80 text-blue-950 dark:text-blue-200 px-1 py-0.2 rounded-md">Sou Matome</span>
+            <Database size={15} />
+            <span>Từ vựng N5–N3</span>
+            <span className="text-[9px] font-black bg-indigo-200 dark:bg-indigo-900/80 text-indigo-950 dark:text-indigo-200 px-1 py-0.2 rounded-md">8.1K+</span>
+          </button>
+
+          {/* Direct Ngữ pháp N5-N4-N3 Quick Button */}
+          <button
+            onClick={() => {
+              setMode("grammar");
+              setStudyDropdownOpen(false);
+              setAiDropdownOpen(false);
+              setLessonDropdownOpen(false);
+            }}
+            className={`hidden xl:flex min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold items-center gap-1.5 transition-all cursor-pointer border ${
+              mode === "grammar"
+                ? "bg-amber-600 text-white border-amber-600 shadow-2xs"
+                : "bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800/60"
+            }`}
+            title="Tổng hợp 671 điểm ngữ pháp N5–N4–N3"
+          >
+            <FileText size={15} />
+            <span>Ngữ pháp</span>
+            <span className="text-[9px] font-black bg-amber-200 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 px-1 py-0.2 rounded-md">671</span>
           </button>
 
           {/* Direct Lịch học Google Calendar Button */}
@@ -582,7 +547,7 @@ export function Navbar({
           {/* Firestore Database Sync Button */}
           <button
             onClick={() => {
-              setSyncModalTab("listening");
+              setSyncModalTab("vocab");
               setShowSyncModal(true);
             }}
             className="px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 bg-slate-50 dark:bg-slate-800 hover:bg-orange-50/80 dark:hover:bg-orange-950/30 border border-slate-200 dark:border-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
@@ -671,7 +636,7 @@ export function Navbar({
                   <button
                     onClick={() => {
                       setShowUserDropdown(false);
-                      setSyncModalTab("listening");
+                      setSyncModalTab("vocab");
                       setShowSyncModal(true);
                     }}
                     className="w-full mt-2.5 py-2 px-3 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold rounded-xl flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
@@ -828,17 +793,17 @@ export function Navbar({
             <div className="grid grid-cols-2 gap-2 mt-2">
               <button
                 onClick={() => {
-                  setMode("vocab-n3");
+                  setMode("vocab-jlpt");
                   setMobileMenuOpen(false);
                 }}
                 className={`min-h-[48px] p-2.5 rounded-xl border text-center text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                  mode === "vocab-n3"
-                    ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-                    : "bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-300 border-blue-200 dark:border-blue-800/60"
+                  mode === "vocab-jlpt"
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                    : "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60"
                 }`}
               >
-                <BookOpen size={16} />
-                <span>Từ Vựng N3 (320+)</span>
+                <Database size={16} />
+                <span>Từ vựng N5–N3</span>
               </button>
 
               <button
@@ -854,36 +819,6 @@ export function Navbar({
               >
                 <Grid size={16} />
                 <span>Hán Tự N3 (1.9K)</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setMode("listening");
-                  setMobileMenuOpen(false);
-                }}
-                className={`min-h-[48px] p-2.5 rounded-xl border text-center text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                  mode === "listening"
-                    ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
-                    : "bg-purple-50 dark:bg-purple-950/40 text-purple-900 dark:text-purple-300 border-purple-200 dark:border-purple-800/60"
-                }`}
-              >
-                <Headphones size={16} />
-                <span>Luyện nghe N4</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setMode("review");
-                  setMobileMenuOpen(false);
-                }}
-                className={`min-h-[48px] p-2.5 rounded-xl border text-center text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                  mode === "review"
-                    ? "bg-amber-600 text-white border-amber-600 shadow-2xs"
-                    : "bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800/60"
-                }`}
-              >
-                <BookmarkCheck size={16} />
-                <span>Sổ tay ôn tập</span>
               </button>
 
               <button
@@ -947,15 +882,27 @@ export function Navbar({
       {/* Mobile Horizontal Quick Navigation Strip (iPhone 12+ optimized thumb reach) */}
       <div className="md:hidden bg-slate-50 dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800 px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
         <button
-          onClick={() => setMode("vocab-n3")}
+          onClick={() => setMode("vocab-jlpt")}
           className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
-            mode === "vocab-n3"
-              ? "bg-blue-600 text-white shadow-xs"
+            mode === "vocab-jlpt"
+              ? "bg-indigo-600 text-white shadow-xs"
               : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800"
           }`}
         >
-          <BookOpen size={14} />
-          <span>Từ Vựng N3</span>
+          <Database size={14} />
+          <span>Từ vựng N5–N3</span>
+        </button>
+
+        <button
+          onClick={() => setMode("grammar")}
+          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
+            mode === "grammar"
+              ? "bg-amber-600 text-white shadow-xs"
+              : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800"
+          }`}
+        >
+          <FileText size={14} />
+          <span>Ngữ pháp (671)</span>
         </button>
 
         <button
@@ -968,30 +915,6 @@ export function Navbar({
         >
           <Grid size={14} />
           <span>Hán Tự N3</span>
-        </button>
-
-        <button
-          onClick={() => setMode("listening")}
-          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
-            mode === "listening"
-              ? "bg-purple-600 text-white shadow-xs"
-              : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800"
-          }`}
-        >
-          <Headphones size={14} />
-          <span>Luyện nghe</span>
-        </button>
-
-        <button
-          onClick={() => setMode("review")}
-          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
-            mode === "review"
-              ? "bg-amber-600 text-white shadow-xs"
-              : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800"
-          }`}
-        >
-          <BookmarkCheck size={14} />
-          <span>Sổ tay</span>
         </button>
 
         <button

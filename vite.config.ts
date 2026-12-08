@@ -43,12 +43,6 @@ export default defineConfig(() => {
             if (id.includes('src/data/tuVungN3SouMatome')) {
               return 'data-n3soumatome';
             }
-            if (id.includes('src/data/listening')) {
-              return 'data-listening';
-            }
-            if (id.includes('src/data/personalReviewNotes')) {
-              return 'data-review';
-            }
           },
         },
       },

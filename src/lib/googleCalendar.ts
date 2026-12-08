@@ -34,7 +34,7 @@ export interface CalendarEventInput {
 export interface StudySchedulePreset {
   id: string;
   title: string;
-  category: "kanji" | "listening" | "soumatome" | "minna" | "review";
+  category: "kanji" | "soumatome" | "minna";
   durationMinutes: number;
   description: string;
   colorId: string; // Google Calendar color id (e.g. "1" lavender, "2" sage, "9" blueberry, "11" flamingo)
@@ -58,28 +58,12 @@ export const JLPT_STUDY_PRESETS: StudySchedulePreset[] = [
     colorId: "11", // Flamingo / Red
   },
   {
-    id: "preset_listening_n4",
-    title: "🎧 Luyện Nghe Chokai JLPT N4 (Đề 2021 & CD A)",
-    category: "listening",
-    durationMinutes: 60,
-    description: "Luyện nghe đề thi Chokai N4 chính thức với audio đồng bộ, script hội thoại và 87 lưu ý bẫy nghe.",
-    colorId: "2", // Sage / Green
-  },
-  {
     id: "preset_grammar_quiz",
     title: "✍️ Luyện Trắc Nghiệm Ngữ Pháp & Từ Vựng N4",
     category: "minna",
     durationMinutes: 30,
     description: "Làm bài thi trắc nghiệm phản xạ 4 lựa chọn, củng cố các cấu trúc câu dễ nhầm lẫn và lưu kết quả lên Firestore.",
     colorId: "5", // Yellow
-  },
-  {
-    id: "preset_review_notes",
-    title: "📝 Sổ Tay Ôn Tập Cá Nhân & Sửa Lỗi Sai",
-    category: "review",
-    durationMinutes: 30,
-    description: "Đọc lại 6 phần cốt lõi: 13 câu sửa sai điển hình, bảng trợ từ, từ vựng theo cặp và checklist 8 nhóm.",
-    colorId: "7", // Peacock / Cyan
   },
 ];
 

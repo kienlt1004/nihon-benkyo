@@ -8,7 +8,6 @@ import {
   X,
   RefreshCw,
   UploadCloud,
-  Headphones,
   BookOpen,
   Clock,
   Sparkles,
@@ -20,9 +19,6 @@ import {
 import {
   getFirestoreDataCounts,
   pushAllDataToFirestore,
-  getFirestoreListeningCounts,
-  pushAllListeningDataToFirestore,
-  ListeningSyncStats,
   SyncStats,
 } from "../lib/firestoreSync";
 import { n4Vocabulary } from "../data/vocabulary";
@@ -30,25 +26,22 @@ import { n4Vocabulary } from "../data/vocabulary";
 interface FirestoreSyncModalProps {
   isOpen: boolean;
   onClose: () => void;
-  defaultTab?: "listening" | "vocab" | "cron" | "billing" | "all";
+  defaultTab?: "vocab" | "cron" | "billing" | "all";
 }
 
 export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
   isOpen,
   onClose,
-  defaultTab = "listening",
+  defaultTab = "vocab",
 }) => {
-  const [activeTab, setActiveTab] = useState<"listening" | "vocab" | "cron" | "billing">(
+  const [activeTab, setActiveTab] = useState<"vocab" | "cron" | "billing">(
     defaultTab === "billing"
       ? "billing"
       : defaultTab === "cron"
       ? "cron"
-      : defaultTab === "vocab"
-      ? "vocab"
-      : "listening"
+      : "vocab"
   );
   const [stats, setStats] = useState<SyncStats | null>(null);
-  const [listeningStats, setListeningStats] = useState<ListeningSyncStats | null>(null);
   const [cronStatus, setCronStatus] = useState<any | null>(null);
   const [isUpdatingSchedule, setIsUpdatingSchedule] = useState(false);
 
@@ -63,12 +56,8 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
     setIsLoadingCounts(true);
     setErrorMessage(null);
     try {
-      const [vData, lData] = await Promise.all([
-        getFirestoreDataCounts(),
-        getFirestoreListeningCounts(),
-      ]);
+      const vData = await getFirestoreDataCounts();
       setStats(vData);
-      setListeningStats(lData);
 
       // Fetch server cron status
       try {
@@ -90,7 +79,7 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      setActiveTab(defaultTab === "cron" ? "cron" : defaultTab === "vocab" ? "vocab" : "listening");
+      setActiveTab(defaultTab === "billing" ? "billing" : defaultTab === "cron" ? "cron" : "vocab");
       fetchStats();
       setSyncSuccess(false);
       setSyncProgress(0);
@@ -98,29 +87,6 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
       setErrorMessage(null);
     }
   }, [isOpen, defaultTab]);
-
-  // Sync only listening data (Exams + Questions + 87 Notes)
-  const handleSyncListening = async () => {
-    setIsSyncing(true);
-    setErrorMessage(null);
-    setSyncSuccess(false);
-    setSyncProgress(0);
-    setProgressMessage("Đang chuẩn bị đẩy toàn bộ dữ liệu phần nghe (2 đề thi + 72 câu + 87 lưu ý)...");
-
-    try {
-      await pushAllListeningDataToFirestore((msg, pct) => {
-        setProgressMessage(msg);
-        setSyncProgress(pct);
-      }, "manual");
-      setSyncSuccess(true);
-      await fetchStats();
-    } catch (err: any) {
-      console.error("Lỗi đồng bộ Listening:", err);
-      setErrorMessage(err.message || "Có lỗi xảy ra khi đẩy dữ liệu phần nghe lên Firestore.");
-    } finally {
-      setIsSyncing(false);
-    }
-  };
 
   // Sync vocabulary & grammar
   const handleSyncVocab = async () => {
@@ -240,7 +206,7 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
                 </span>
               </div>
               <p className="text-xs text-indigo-200">
-                Đẩy dữ liệu phần nghe (2 đề thi, 72 câu hỏi, 87 lưu ý) & tự động hóa với Cronjob
+                Đồng bộ dữ liệu Từ vựng & Ngữ pháp lên Firebase & tự động hóa với Cronjob
               </p>
             </div>
           </div>
@@ -254,17 +220,6 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
 
         {/* Tab Selection */}
         <div className="px-6 pt-3 pb-1 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto text-xs shrink-0 font-bold">
-          <button
-            onClick={() => setActiveTab("listening")}
-            className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === "listening"
-                ? "bg-white dark:bg-slate-900 text-indigo-900 dark:text-indigo-300 shadow-xs border border-indigo-200/80 dark:border-indigo-800/80"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
-            }`}
-          >
-            <Headphones size={14} className="text-indigo-600 dark:text-indigo-400" />
-            <span>Phần Nghe Hiểu (72 câu + 87 lưu ý)</span>
-          </button>
 
           <button
             onClick={() => setActiveTab("cron")}
@@ -320,94 +275,6 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
               </span>
             </div>
           </div>
-
-          {/* TAB 1: LISTENING DATA STATS */}
-          {activeTab === "listening" && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                  Dữ Liệu Phần Nghe (2 Bộ Đề + 87 Lưu Ý)
-                </h4>
-                <button
-                  onClick={fetchStats}
-                  className="text-xs text-indigo-600 dark:text-indigo-400 font-bold hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <RefreshCw size={12} className={isLoadingCounts ? "animate-spin" : ""} />
-                  <span>Cập nhật số liệu</span>
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {/* 1. Exams */}
-                <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 shadow-2xs space-y-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                    <span>listening_exams</span>
-                    <span className="text-xs">📁</span>
-                  </div>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl font-black text-slate-900 dark:text-white">
-                      {listeningStats ? listeningStats.examsInFirestore : "—"}
-                    </span>
-                    <span className="text-xs text-slate-400">/ 2 đề</span>
-                  </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-                    JLPT 2021 & CD A (Jitsuryoku)
-                  </p>
-                </div>
-
-                {/* 2. Questions */}
-                <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 shadow-2xs space-y-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                    <span>listening_questions</span>
-                    <span className="text-xs">🎧</span>
-                  </div>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400">
-                      {listeningStats ? listeningStats.questionsInFirestore : "—"}
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      / {listeningStats ? listeningStats.localQuestionsCount : 72} câu
-                    </span>
-                  </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-                    Kèm 100% script, dịch & giải thích
-                  </p>
-                </div>
-
-                {/* 3. 87 Notes */}
-                <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 shadow-2xs space-y-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                    <span>listening_notes</span>
-                    <span className="text-xs">🔥</span>
-                  </div>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl font-black text-amber-600 dark:text-amber-400">
-                      {listeningStats ? listeningStats.notesInFirestore : "—"}
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      / {listeningStats ? listeningStats.localNotesCount : 87} bí kíp
-                    </span>
-                  </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-                    Phòng luyện voice & mẹo đề thi
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
-                <p className="font-bold flex items-center gap-1.5 text-indigo-950 dark:text-indigo-100">
-                  <Sparkles size={14} className="text-amber-500" />
-                  Nội dung sẽ được đẩy lên Cloud Firestore:
-                </p>
-                <ul className="list-disc list-inside mt-1.5 space-y-1 text-[11px] text-indigo-800 dark:text-indigo-300">
-                  <li><strong>Đề thi JLPT N4 07/2021:</strong> 5 phần mở đầu/hướng dẫn + 32 câu hỏi thi chính thức (Mondai 1-4).</li>
-                  <li><strong>Đề thi 実力アップ! N4 聞く 聴解 (CD A):</strong> 6 phần giới thiệu + 40 câu hỏi chi tiết phân vai chuẩn Nhật.</li>
-                  <li><strong>87 Lưu Ý Vàng & Phòng Luyện Voice:</strong> 8 chủ đề (Chào hỏi, Trang phục, Đồ vật, Phương hướng, Thứ tự, Lượng từ...).</li>
-                  <li>Mỗi câu hỏi lưu trữ đầy đủ: Kịch bản Kanji/Hiragana, bản dịch tiếng Việt, 4 lựa chọn, đáp án đúng và từ vựng then chốt.</li>
-                </ul>
-              </div>
-            </div>
-          )}
 
           {/* TAB 2: CRONJOB AUTO-SYNC STATUS & CONFIGURATION */}
           {activeTab === "cron" && (
@@ -822,7 +689,7 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
                   Đồng bộ dữ liệu thành công lên Firebase!
                 </p>
                 <p className="text-emerald-800 dark:text-emerald-300 mt-1">
-                  Toàn bộ 2 bộ đề thi nghe (JLPT 2021 & CD A), 72 câu hỏi hội thoại kèm kịch bản và 87 lưu ý vàng đã được lưu trữ an toàn trong các collection tương ứng trên Cloud Firestore.
+                  Dữ liệu từ vựng và ngữ pháp đã được lưu trữ an toàn trên Cloud Firestore.
                 </p>
               </div>
             </div>
@@ -852,7 +719,7 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
             </button>
 
             <button
-              onClick={handleSyncListening}
+              onClick={handleSyncVocab}
               disabled={isSyncing}
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
             >
@@ -861,8 +728,8 @@ export const FirestoreSyncModal: React.FC<FirestoreSyncModalProps> = ({
                 {isSyncing
                   ? "Đang đẩy dữ liệu..."
                   : syncSuccess
-                  ? "Đẩy lại dữ liệu phần nghe"
-                  : "Đẩy toàn bộ data phần nghe lên Firebase"}
+                  ? "Đẩy lại dữ liệu Từ Vựng & Ngữ Pháp"
+                  : "Đồng bộ Từ Vựng & Ngữ Pháp lên Firebase"}
               </span>
             </button>
           </div>

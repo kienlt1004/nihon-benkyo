@@ -301,7 +301,7 @@ export function CalendarScheduleView() {
               Đồng bộ Lịch Học Tiếng Nhật với Google Calendar
             </h1>
             <p className="text-sm text-indigo-100/90 leading-relaxed">
-              Lên lịch học tự động nhắc nhở trên điện thoại, đồng bộ thông báo trước 15 phút, nhắc nhở ôn Hán Tự Đông Du, Từ Vựng N3 Sou Matome và Luyện đề Chokai N4.
+              Lên lịch học tự động nhắc nhở trên điện thoại, đồng bộ thông báo trước 15 phút, nhắc nhở ôn Hán Tự Đông Du, Từ Vựng N3 Sou Matome và Ngữ pháp JLPT.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
