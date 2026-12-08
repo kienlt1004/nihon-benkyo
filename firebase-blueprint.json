@@ -2,6 +2,10 @@
   "entities": {
     "users": {
       "fields": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
         "email": {
           "type": "string",
           "description": "User email address"
@@ -109,86 +113,6 @@
         "notes": {
           "type": "string",
           "description": "Usage notes and tips"
-        }
-      }
-    },
-    "listening_exams": {
-      "fields": {
-        "id": {
-          "type": "string",
-          "description": "Exam unique identifier (e.g. jlpt_2021_n4, jitsuryoku_up_cda)"
-        },
-        "title": {
-          "type": "string",
-          "description": "Exam title"
-        },
-        "questionsCount": {
-          "type": "number",
-          "description": "Total number of listening questions"
-        },
-        "sectionsCount": {
-          "type": "number",
-          "description": "Total number of intro/instruction sections"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "ISO timestamp of sync"
-        }
-      }
-    },
-    "listening_questions": {
-      "fields": {
-        "id": {
-          "type": "string",
-          "description": "Question identifier"
-        },
-        "examId": {
-          "type": "string",
-          "description": "ID of parent exam"
-        },
-        "mondai": {
-          "type": "number",
-          "description": "Mondai index 1-4"
-        },
-        "title": {
-          "type": "string",
-          "description": "Question title and scenario summary"
-        },
-        "script": {
-          "type": "list",
-          "description": "Complete Japanese dialogue lines with speaker and Vietnamese translation"
-        },
-        "correctAnswer": {
-          "type": "number",
-          "description": "Correct answer index"
-        },
-        "explanation": {
-          "type": "string",
-          "description": "Detailed explanation in Vietnamese"
-        }
-      }
-    },
-    "listening_notes": {
-      "fields": {
-        "id": {
-          "type": "number",
-          "description": "Unique note index (1-87)"
-        },
-        "title": {
-          "type": "string",
-          "description": "Note title / tip"
-        },
-        "category": {
-          "type": "string",
-          "description": "JLPT exam category"
-        },
-        "japanese": {
-          "type": "string",
-          "description": "Japanese example sentence / key phrases"
-        },
-        "vietnamese": {
-          "type": "string",
-          "description": "Vietnamese translation"
         }
       }
     },

@@ -1,61 +1,189 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Public read/write access for Japanese N4 dictionary & study data
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core identity & validation primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.admin == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidIdArray(data, key, maxItems) {
+      return !(key in data) || (
+        data[key] is list
+        && data[key].size() <= maxItems
+        && (data[key].size() == 0 || data[key][0] is string)
+      );
+    }
+
+    function isValidStudyStats(stats) {
+      return stats is map
+        && stats.keys().hasOnly(['totalQuizzes', 'totalCorrect', 'highestScore', 'lastActive'])
+        && (!('totalQuizzes' in stats) || (stats.totalQuizzes is number && stats.totalQuizzes >= 0 && stats.totalQuizzes <= 1000000))
+        && (!('totalCorrect' in stats) || (stats.totalCorrect is number && stats.totalCorrect >= 0 && stats.totalCorrect <= 10000000))
+        && (!('highestScore' in stats) || (stats.highestScore is number && stats.highestScore >= 0 && stats.highestScore <= 10000))
+        && isValidOptionalString(stats, 'lastActive', 64);
+    }
+
+    function isValidUserData(data, userId) {
+      return data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'photoURL',
+          'starredWordIds',
+          'masteredWordIds',
+          'studyStats',
+          'lastActive'
+        ])
+        && (!('uid' in data) || data.uid == userId)
+        && isValidOptionalString(data, 'email', 320)
+        && isValidOptionalString(data, 'displayName', 200)
+        && isValidOptionalString(data, 'photoURL', 2048)
+        && isValidOptionalString(data, 'lastActive', 64)
+        && isValidIdArray(data, 'starredWordIds', 10000)
+        && isValidIdArray(data, 'masteredWordIds', 10000)
+        && (!('studyStats' in data) || isValidStudyStats(data.studyStats));
+    }
+
+    function isValidQuizRecord(data) {
+      return data.keys().hasAll(['score', 'total', 'lesson', 'createdAt'])
+        && data.keys().hasOnly(['score', 'total', 'lesson', 'createdAt'])
+        && data.score is number
+        && data.score >= 0
+        && data.total is number
+        && data.total >= 0
+        && data.score <= data.total
+        && data.lesson is string
+        && data.lesson.size() > 0
+        && data.lesson.size() <= 100
+        && data.createdAt is string
+        && data.createdAt.size() > 0
+        && data.createdAt.size() <= 64;
+    }
+
+    // Owner-only user profile & quiz history
     match /users/{userId} {
-      allow read, write: if true;
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserData(incoming(), userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserData(incoming(), userId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'photoURL',
+          'starredWordIds',
+          'masteredWordIds',
+          'studyStats',
+          'lastActive'
+        ])
+        && (!('uid' in existing()) || !('uid' in incoming()) || incoming().uid == existing().uid);
+      allow delete: if isOwner(userId) && isValidId(userId);
 
       match /quizHistory/{quizId} {
-        allow read, write: if true;
+        allow get: if isOwner(userId) && isValidId(quizId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(quizId)
+          && isValidQuizRecord(incoming());
+        allow update: if isOwner(userId)
+          && isValidId(quizId)
+          && isValidQuizRecord(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['score', 'total', 'lesson', 'createdAt']);
+        allow delete: if isOwner(userId) && isValidId(quizId);
       }
     }
 
+    // Study datasets: public read, admin-only write
     match /vocabulary/{wordId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(wordId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(wordId);
     }
 
     match /grammar/{grammarId} {
-      allow read, write: if true;
-    }
-
-    match /listening_exams/{examId} {
-      allow read, write: if true;
-    }
-
-    match /listening_questions/{questionId} {
-      allow read, write: if true;
-    }
-
-    match /listening_notes/{noteId} {
-      allow read, write: if true;
-    }
-
-    match /sync_logs/{logId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(grammarId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(grammarId);
     }
 
     match /kanji_1200/{itemId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(itemId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(itemId);
     }
 
     match /kanji_intermediate/{itemId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(itemId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(itemId);
     }
 
     match /dongdu_kanji/{itemId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(itemId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(itemId);
     }
 
     match /vocab_topics/{itemId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(itemId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(itemId);
     }
 
     match /vocab_lessons/{itemId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(itemId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(itemId);
     }
 
     match /vocabulary_n3_soumatome/{itemId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(itemId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // Sync logs: admin-only read & write
+    match /sync_logs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(logId) && incoming().keys().size() <= 30;
+      allow delete: if isAdmin() && isValidId(logId);
     }
   }
 }
